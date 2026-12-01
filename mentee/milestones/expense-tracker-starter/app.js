@@ -9,6 +9,7 @@
 // Design check — answer these in a comment before writing any code.
 //   1. What shape is an expense? Write one example.
 //      An expense is an object that has multiple variables describing different properties such as price (amount), type or label, and whatever other information is required
+//      Example expense: {label: Banana, amount: 1, category: food, isPaid: true}
 //   2. What do you want to find out about your expenses?
 //          I would want to know the price, the name of it, the type/category it falls under, and whether I have paid it off yet or not
 
@@ -47,7 +48,7 @@ function getStatus(expense){
 
 function getTotal(expenses){
     let total = 0;
-    for(expense of expenses){
+    for(const expense of expenses){
         const {amount} = expense;
         total += amount;
     }
@@ -56,7 +57,7 @@ function getTotal(expenses){
 
 function getUnpaidTotal(expenses){
     let unpaidTotal = 0;
-    for(expense of expenses){
+    for(const expense of expenses){
         const {amount, isPaid} = expense;
         if(!isPaid){
             unpaidTotal += amount;
@@ -64,6 +65,30 @@ function getUnpaidTotal(expenses){
     }
     return unpaidTotal;
 }
+
+// Checkpoint 3
+// Return an array of the unpaid expenses
+function getUnpaid(expenses){
+    //formattedExpense = expenses.filter((expense) => !expense.isPaid);
+    //return formattedExpense.map(describeExpense);
+
+    return expenses.filter((expense) => !expense.isPaid);
+}
+
+function getLabels(expenses){
+    const labels = expenses.map((expense) => expense.label);
+    return labels;
+}
+
+function findExpense(expenses, label){
+    const foundExpense = expenses.find((expense) => expense.label === label);
+    if(foundExpense){
+        return `Found: ${describeExpense(foundExpense)}`;
+    }
+    return (`Could not find ${label}`);
+}
+
+
 // ---------- output ----------
 /* Stage 1
 console.log(describeExpense(expenses[0]));
@@ -81,6 +106,14 @@ for(const expense of expenses){
     console.log(describeExpense(expense));
 }
 
-console.log("Total: " + getTotal(expenses));
+console.log("Total:", getTotal(expenses));
 
-console.log("Unpaid total: " + getUnpaidTotal(expenses));
+console.log("Unpaid total:", getUnpaidTotal(expenses));
+
+console.log("Array of unpaid: ", getUnpaid(expenses));
+
+console.log("Labels:", getLabels(expenses));
+
+console.log(findExpense(expenses, "Cat treats"));
+console.log(findExpense(expenses, "Banana"));
+//console.log(expenses);
