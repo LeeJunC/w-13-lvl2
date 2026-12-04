@@ -350,6 +350,10 @@ c.textContent = "Pay rent";
 ```
 
 How many `<li>` elements are on the page? In what order? Which one has a class?
+<h1>Today</h1>
+<ul id="list"></ul>
+<li>Buy milk></li>
+<li>Call bank</li>
 
 ### 2. Submit your prediction
 
@@ -385,6 +389,6 @@ tasks[0].isDone = true;
 
 In the form, write:
 
-> I think the page shows ___, because ___
+> I think the page shows ___Buy milk, because ___render ran before pushing Call bank
 
 Think about what `render` actually does, and when.
