@@ -82,10 +82,7 @@ function getLabels(expenses){
 
 function findExpense(expenses, label){
     const foundExpense = expenses.find((expense) => expense.label === label);
-    if(foundExpense){
-        return `Found: ${describeExpense(foundExpense)}`;
-    }
-    return (`Could not find ${label}`);
+    return foundExpense;
 }
 
 
@@ -114,6 +111,26 @@ console.log("Array of unpaid: ", getUnpaid(expenses));
 
 console.log("Labels:", getLabels(expenses));
 
-console.log(findExpense(expenses, "Cat treats"));
-console.log(findExpense(expenses, "Banana"));
+let label = "Cat treats";
+
+const foundExpense = findExpense(expenses, label);
+
+const describeFound = (expense, label) => {
+    if(expense){
+        return (`Found: ${describeExpense(foundExpense)}`);
+    }
+    else{
+        return (`Could not find ${label}`);
+    }
+}
+console.log(describeFound(findExpense(expenses, label), label)  );
+
+label = "Banana";
+console.log(describeFound(findExpense(expenses, label), label)  );
+
+
+//console.log(expenses);
+
+//console.log(findExpense(expenses, "Cat treats"));
+//console.log(findExpense(expenses, "Banana"));
 //console.log(expenses);
