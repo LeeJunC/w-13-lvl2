@@ -18,19 +18,22 @@
 
 // ---------- data ----------
 const expenses = [
-    { label: "Doordash", amount: 40, category: "food", isPaid: false},
-    { label: "Gas", amount: 40, category: "utilities", isPaid: true},
-    { label: "Cat treats", amount: 20, category: "food", isPaid: true},
-    { label: "Nintendo switch 2", amount: 450, category: "entertainment", isPaid: false},
-    { label: "Phone bill", amount: 55, category: "utilities", isPaid: false}
+    { label: "Doordash", amount: 40, category: "food", isPaid: false, id: 1},
+    { label: "Gas", amount: 40, category: "utilities", isPaid: true, id: 2},
+    { label: "Cat treats", amount: 20, category: "food", isPaid: true, id: 3},
+    { label: "Nintendo switch 2", amount: 450, category: "entertainment", isPaid: false, id: 4},
+    { label: "Phone bill", amount: 55, category: "utilities", isPaid: false, id: 5}
 ]
+const expenseContainer = document.getElementById("expenseList");
+const summary = document.getElementById("summary");
+
 // ---------- functions ----------
 function describeExpense(expense){
     if(expense.isPaid){
-    return `${expense.label} - ${expense.amount} (${expense.category}, paid)`;
+    return `${expense.label} - ${expense.amount} (${expense.category}) [paid]`;
     }
     else{
-        return `${expense.label} - ${expense.amount} (${expense.category}, unpaid)`;
+        return `${expense.label} - ${expense.amount} (${expense.category}) [unpaid]`;
     }
 }
 
@@ -85,6 +88,50 @@ function findExpense(expenses, label){
     return foundExpense;
 }
 
+// M2 Stage 1
+// returns a <li> element
+function createExpenseElement(expense){
+  // TODO: destructure what you need from expense
+  // TODO: create an <li>, set its text
+    const expenseElement = document.createElement("li");
+  // TODO: add a class if it's paid
+
+    expenseElement.textContent = describeExpense(expense);
+    if(expense.isPaid){
+        expenseElement.className = "paid";
+    }
+    // TODO: create the two buttons, each with a click listener
+    const button1 = document.createElement("button");
+    const button2 = document.createElement("button");
+    button1.addEventListener("click", () => { 
+        // do smthn later
+    });
+    button2.addEventListener("click", () => { 
+        // do smthn later
+    });
+    // TODO: append the buttons to the <li>
+    expenseElement.append(button1);
+    expenseElement.append(button2);
+    // TODO: return the <li>
+    return expenseElement; 
+}
+
+function render() {
+  // TODO: clear the list
+    expenseContainer.textContent = "";
+  // TODO: if there are no expenses, show an empty-state message and stop
+  if(expenses.length === 0){
+    summary.textContent = "No expenses to show!"
+    return;
+  }
+  // TODO: loop the data, append one element per expense
+  for(expense of expenses){
+
+    expenseContainer.append(createExpenseElement(expense));
+  }
+  // TODO: update the summary line
+  summary.textContent = `$${getUnpaidTotal(expenses)} left to pay. ${expenses.length} expenses total!`;
+}
 
 // ---------- output ----------
 /* Stage 1
@@ -134,3 +181,4 @@ console.log(describeFound(findExpense(expenses, label), label)  );
 //console.log(findExpense(expenses, "Cat treats"));
 //console.log(findExpense(expenses, "Banana"));
 //console.log(expenses);
+render();

@@ -146,6 +146,7 @@ li button + button {
 
 .paid {
   /* your styles */
+  color: green;
 }
 
 /* ---------- small screens ---------- */
